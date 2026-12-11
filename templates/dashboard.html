@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SAFE WATCH Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h2 {
+            font-size: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        .risk {
+            color: red;
+            font-weight: bold;
+        }
+
+        .compliant {
+            color: green;
+            font-weight: bold;
+        }
+
+        .noncompliant {
+            color: #d97706;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SAFE WATCH - Safety Monitoring Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Records</h3>
+            <h2>{{ total_records }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>High Risk</h3>
+            <h2>{{ high_risk }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Compliant</h3>
+            <h2>{{ compliant }}</h2>
+        </div>
+
+    </div>
+
+<h2>Safety Analytics</h2>
+
+<div style="width: 80%; max-width: 650px; margin: 30px auto; background: white; padding: 20px; border-radius: 10px;">
+
+    <canvas id="safetyChart"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('safetyChart');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+
+        data: {
+            labels: [
+                'High Risk',
+                'Compliant',
+                'Non-Compliant'
+            ],
+
+            datasets: [{
+                data: [
+                    {{ high_risk }},
+                    {{ compliant }},
+                    {{ non_compliant }}
+                ],
+
+                backgroundColor: [
+                    '#ef4444',
+                    '#22c55e',
+                    '#f59e0b'
+                ],
+
+                borderWidth: 2
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+
+                title: {
+                    display: true,
+                    text: 'Worker PPE Compliance Analysis'
+                }
+            }
+        }
+    });
+</script>
+
+
+    <h2>Worker Safety Records</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Worker</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Missing PPE</th>
+            <th>Detection Time</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.id }}</td>
+            <td>{{ record.worker_id }}</td>
+            <td>{{ record.safety_score }}/100</td>
+
+            <td>
+                {% if record.status == "HIGH RISK" %}
+                    <span class="risk">{{ record.status }}</span>
+                {% elif record.status == "COMPLIANT" %}
+                    <span class="compliant">{{ record.status }}</span>
+                {% else %}
+                    <span class="noncompliant">{{ record.status }}</span>
+                {% endif %}
+            </td>
+
+            <td>{{ record.missing_ppe }}</td>
+            <td>{{ record.detection_time }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

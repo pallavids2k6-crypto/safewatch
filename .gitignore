@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+datasets/
+runs/
+safewatch.db
+.env
+.vscode/
+oracleJdk-27/
+yolov8n.pt
