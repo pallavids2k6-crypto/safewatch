@@ -81,11 +81,230 @@ def login_required(function):
     return wrapper
 
 
+
 # HOME PAGE
 @app.route("/")
-@login_required
 def home():
-    return redirect(url_for("dashboard"))
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SAFE WATCH | Intelligent Safety Monitoring</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            body {
+                background: #f2f5f9;
+                color: #182438;
+            }
+
+            nav {
+                background: #101827;
+                color: white;
+                padding: 20px 7%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 25px;
+                font-weight: bold;
+                color: #38bdf8;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin-left: 20px;
+                font-size: 14px;
+            }
+
+            nav a:hover {
+                color: #38bdf8;
+            }
+
+            .hero {
+                min-height: 520px;
+                padding: 100px 8%;
+                background: linear-gradient(120deg, #101827, #203b5b);
+                color: white;
+                display: flex;
+                align-items: center;
+            }
+
+            .hero-content {
+                max-width: 750px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                line-height: 1.2;
+                margin-bottom: 20px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                line-height: 1.7;
+                color: #d4dfed;
+                margin-bottom: 30px;
+            }
+
+            .btn {
+                display: inline-block;
+                background: #0ea5e9;
+                color: white;
+                padding: 14px 25px;
+                border-radius: 6px;
+                text-decoration: none;
+                font-weight: bold;
+                margin-right: 10px;
+            }
+
+            .btn:hover {
+                background: #0284c7;
+            }
+
+            .section {
+                padding: 65px 8%;
+                text-align: center;
+            }
+
+            .section h2 {
+                font-size: 30px;
+                margin-bottom: 15px;
+            }
+
+            .section p {
+                color: #64748b;
+                line-height: 1.7;
+            }
+
+            .features {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 22px;
+                margin-top: 35px;
+            }
+
+            .feature {
+                background: white;
+                padding: 28px;
+                border-radius: 10px;
+                box-shadow: 0 3px 15px #00000010;
+            }
+
+            .feature h3 {
+                margin-bottom: 12px;
+                color: #087bb5;
+            }
+
+            footer {
+                background: #101827;
+                color: #cbd5e1;
+                text-align: center;
+                padding: 25px;
+            }
+
+            @media(max-width: 650px) {
+                nav {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                nav a {
+                    margin: 5px 10px 5px 0;
+                }
+
+                .hero h1 {
+                    font-size: 34px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <nav>
+            <div class="logo">SAFE WATCH</div>
+            <div>
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="/login">Login</a>
+                <a href="/signup">Signup</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Intelligent Workplace Safety Monitoring</h1>
+                <p>
+                    An AI-powered PPE compliance monitoring system
+                    designed to detect safety equipment, track workers,
+                    calculate safety scores and identify workplace risks.
+                </p>
+                <a class="btn" href="/login">Get Started</a>
+                <a class="btn" href="#features">Explore Features</a>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2>About SAFE WATCH</h2>
+            <p>
+                SAFE WATCH uses computer vision and deep learning
+                to monitor Personal Protective Equipment compliance
+                and support safer workplace environments.
+            </p>
+        </section>
+
+        <section class="section" id="features">
+            <h2>Our Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>AI Detection</h3>
+                    <p>YOLO-based detection of workers and protective equipment.</p>
+                </div>
+                <div class="feature">
+                    <h3>Worker Tracking</h3>
+                    <p>Track individual workers and associate their PPE.</p>
+                </div>
+                <div class="feature">
+                    <h3>Risk Analysis</h3>
+                    <p>Weighted safety scoring and critical PPE violation detection.</p>
+                </div>
+                <div class="feature">
+                    <h3>Safety Alerts</h3>
+                    <p>Identify high-risk conditions and display safety alerts.</p>
+                </div>
+                <div class="feature">
+                    <h3>Analytics Dashboard</h3>
+                    <p>View worker safety records and compliance statistics.</p>
+                </div>
+                <div class="feature">
+                    <h3>Cloud Reporting</h3>
+                    <p>Access shared safety reports through the online website.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Intelligent workplace safety monitoring through
+            computer vision and PPE compliance analysis.
+        </footer>
+
+    </body>
+    </html>
+    """)
+
 
 
 # SIGNUP PAGE
